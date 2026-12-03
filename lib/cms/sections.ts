@@ -136,7 +136,7 @@ export const DEFAULTS = {
     description:
       "Every product is sourced from small-batch producers and family farms in Italy. Simple ingredients. Exceptional flavour.",
     action: link("Shop everything", "/products"),
-    showComingSoon: true,
+    showComingSoon: false,
     comingSoonTitle: "Pasta is coming soon.",
     comingSoonBody: "The next addition to the pantry.",
   },

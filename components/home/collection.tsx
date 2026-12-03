@@ -20,12 +20,17 @@ export function Collection({
   content: SectionContent<"home.collection">;
 }) {
   const categories = useMemo(() => {
-    const types = Array.from(new Set(products.map((p) => p.productType).filter(Boolean)));
+    const types = Array.from(
+      new Set(products.map((p) => p.productType).filter(Boolean)),
+    );
     return [ALL, ...types];
   }, [products]);
 
   const [active, setActive] = useState(ALL);
-  const visible = active === ALL ? products : products.filter((p) => p.productType === active);
+  const visible =
+    active === ALL
+      ? products
+      : products.filter((p) => p.productType === active);
 
   return (
     <section id="collection" className="scroll-mt-24 py-24 md:py-36">
@@ -38,7 +43,11 @@ export function Collection({
 
         {categories.length > 2 ? (
           <LayoutGroup>
-            <div role="group" aria-label="Filter products" className="mt-12 flex flex-wrap gap-2">
+            <div
+              role="group"
+              aria-label="Filter products"
+              className="mt-12 flex flex-wrap gap-2"
+            >
               {categories.map((category) => {
                 const isActive = category === active;
                 return (
@@ -49,14 +58,20 @@ export function Collection({
                     aria-pressed={isActive}
                     className={cn(
                       "relative h-11 rounded-full px-5 text-[0.9375rem] font-medium transition-colors duration-300",
-                      isActive ? "text-limestone" : "text-frantoio/75 hover:text-frantoio",
+                      isActive
+                        ? "text-limestone"
+                        : "text-frantoio/75 hover:text-frantoio",
                     )}
                   >
                     {isActive ? (
                       <motion.span
                         layoutId="collection-chip"
                         className="absolute inset-0 -z-0 rounded-full bg-frantoio"
-                        transition={{ type: "spring", bounce: 0.18, duration: 0.6 }}
+                        transition={{
+                          type: "spring",
+                          bounce: 0.18,
+                          duration: 0.6,
+                        }}
                       />
                     ) : (
                       <span className="absolute inset-0 rounded-full border border-frantoio/15" />
@@ -69,7 +84,10 @@ export function Collection({
           </LayoutGroup>
         ) : null}
 
-        <motion.ul layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
+        <motion.ul
+          layout
+          className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4"
+        >
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((product, index) => (
               <motion.li
@@ -83,23 +101,6 @@ export function Collection({
                 <ProductCard product={product} priority={index < 2} />
               </motion.li>
             ))}
-            {active === ALL && content.showComingSoon ? (
-              <motion.li
-                key="pasta-soon"
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex h-full min-h-64 flex-col justify-end rounded-lg bg-frantoio p-6 text-limestone"
-              >
-                <p className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.05]">
-                  {content.comingSoonTitle}
-                </p>
-                <p className="mt-3 text-[0.9375rem] text-limestone/60">
-                  {content.comingSoonBody}
-                </p>
-              </motion.li>
-            ) : null}
           </AnimatePresence>
         </motion.ul>
       </div>
