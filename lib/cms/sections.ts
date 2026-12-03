@@ -67,15 +67,30 @@ export const DEFAULTS = {
       "Today, grocery shelves are lined with industrial products that carry the words **“Product of Italy”** on the label, yet many are packaged in Italy using ingredients grown elsewhere. Health-conscious Canadians want better, but the labels are confusing and truly authentic options are hard to find.",
       "**Italian Pantry was born to change that.** We work directly with small-batch artisan producers and family farms in Italy's Abruzzo region: people who respect the land, follow generations-old traditions and take genuine pride in what they produce. Every product we sell carries one simple promise: real ingredients, real origin, nothing extra.",
     ].join("\n\n"),
-    image: img("/olive-tree-2.webp", "A basket of freshly picked olives on a bench in an olive grove"),
+    image: img(
+      "/olive-tree-2.webp",
+      "A basket of freshly picked olives on a bench in an olive grove",
+    ),
     quote:
       "“We don't add anything. We don't take anything away. We simply bring Italy's finest food to your table, as nature and tradition intended.”",
     quoteAttribution: "The Italian Pantry promise",
     values: [
-      { title: "Provenance", body: "Every product traced to its farm and region in Italy." },
-      { title: "Transparency", body: "Simple ingredient lists with nothing you can't pronounce." },
-      { title: "Artisan quality", body: "Small-batch producers, not industrial manufacturers." },
-      { title: "Accessibility", body: "Premium without being prohibitive. Honest value." },
+      {
+        title: "Provenance",
+        body: "Every product traced to its farm and region in Italy.",
+      },
+      {
+        title: "Transparency",
+        body: "Simple ingredient lists with nothing you can't pronounce.",
+      },
+      {
+        title: "Artisan quality",
+        body: "Small-batch producers, not industrial manufacturers.",
+      },
+      {
+        title: "Accessibility",
+        body: "Premium without being prohibitive. Honest value.",
+      },
     ],
   },
 
@@ -87,7 +102,10 @@ export const DEFAULTS = {
     origin: "Abruzzo, on the Adriatic coast. 100% Italian.",
     description:
       "Cold-extracted using a centrifuge mill from olives grown exclusively in Abruzzo. Not blended, not diluted, not processed. Pure oil from crushed Italian olives, as it has always been made.",
-    image: img("/brand/flagship-bottle.webp", "A one-litre bottle of Frantoio Arrizza extra virgin olive oil"),
+    image: img(
+      "/brand/flagship-bottle.webp",
+      "A one-litre bottle of Frantoio Arrizza extra virgin olive oil",
+    ),
     claims: [
       { text: "100% Italian olives from the Abruzzo region" },
       { text: "Cold extraction mill and centrifuge" },
@@ -126,7 +144,10 @@ export const DEFAULTS = {
   "home.region": {
     eyebrow: "Where our food comes from",
     heading: "Where the Majella mountains\nmeet the Adriatic sea",
-    image: img("/olive-tree-1.webp", "Old olive trees with harvest crates in a sunlit grove"),
+    image: img(
+      "/olive-tree-1.webp",
+      "Old olive trees with harvest crates in a sunlit grove",
+    ),
     lead: "Nestled between the peaks of the Majella and Apennine mountains and the clear waters of the Adriatic, Abruzzo is one of Italy's most pristine and authentic regions. Three national parks protect its land. Its soils, climate and centuries of farming tradition produce food of exceptional character.",
     body: "The Costa dei Trabocchi, the coast of the ancient fishing machines, stretches along Abruzzo's shoreline. Olive groves descend toward the sea and the salt air shapes the flavour of everything grown here. This is where our olive oil is born, where our tomatoes ripen, and where our producers have farmed the same land for generations.",
     stats: [
@@ -162,12 +183,42 @@ export const DEFAULTS = {
     heading: "From the pantry\nto the table",
     cta: link("Stock your pantry", "/products"),
     images: [
-      { image: img("/product-line/img-9.webp", "Tomato sauce simmering in a pan with passata and olive oil nearby") },
-      { image: img("/product-line/img-11.webp", "A pantry stocked with olive oil, passata and preserves") },
-      { image: img("/product-line/img-15.webp", "Spaghetti being plated beside olive oil, passata and preserves") },
-      { image: img("/product-line/img-4.webp", "An antipasto board with olives, bruschetta and olive oil") },
-      { image: img("/olive-tree-2.webp", "Freshly picked olives in a basket in the grove") },
-      { image: img("/product-line/img-1.webp", "Olive oil being poured over a salad on a set table") },
+      {
+        image: img(
+          "/product-line/img-9.webp",
+          "Tomato sauce simmering in a pan with passata and olive oil nearby",
+        ),
+      },
+      {
+        image: img(
+          "/product-line/img-11.webp",
+          "A pantry stocked with olive oil, passata and preserves",
+        ),
+      },
+      {
+        image: img(
+          "/product-line/img-15.webp",
+          "Spaghetti being plated beside olive oil, passata and preserves",
+        ),
+      },
+      {
+        image: img(
+          "/product-line/img-4.webp",
+          "An antipasto board with olives, bruschetta and olive oil",
+        ),
+      },
+      {
+        image: img(
+          "/olive-tree-2.webp",
+          "Freshly picked olives in a basket in the grove",
+        ),
+      },
+      {
+        image: img(
+          "/product-line/img-1.webp",
+          "Olive oil being poured over a salad on a set table",
+        ),
+      },
     ],
   },
 
@@ -213,10 +264,26 @@ export const DEFAULTS = {
     rows: [
       { label: "Ingredients grown in Italy", ours: "Yes", theirs: "Often no" },
       { label: "No seed oil blending", ours: "None", theirs: "Common" },
-      { label: "Zero additives or preservatives", ours: "Zero", theirs: "Frequently added" },
-      { label: "Small-batch production", ours: "Always", theirs: "Industrial scale" },
-      { label: "Named producer or farm", ours: "Disclosed", theirs: "Anonymous supply" },
-      { label: "Simple ingredient list", ours: "Always simple", theirs: "Multiple additives" },
+      {
+        label: "Zero additives or preservatives",
+        ours: "Zero",
+        theirs: "Frequently added",
+      },
+      {
+        label: "Small-batch production",
+        ours: "Always",
+        theirs: "Industrial scale",
+      },
+      {
+        label: "Named producer or farm",
+        ours: "Disclosed",
+        theirs: "Anonymous supply",
+      },
+      {
+        label: "Simple ingredient list",
+        ours: "Always simple",
+        theirs: "Multiple additives",
+      },
     ],
   },
 
@@ -240,9 +307,15 @@ export const DEFAULTS = {
     heroHeading: "Our story",
     heroBody:
       "We work directly with small-batch artisan producers and family farms in Italy's Abruzzo region. Every product carries one simple promise: real ingredients, real origin, nothing extra.",
-    heroImage: img("/product-line/img-13.webp", "Shelves stocked with Italian olive oil, preserves and passata"),
+    heroImage: img(
+      "/product-line/img-13.webp",
+      "Shelves stocked with Italian olive oil, preserves and passata",
+    ),
     closingHeading: "Taste the difference\nfor yourself",
-    closingPrimary: link("Shop Frantoio Arrizza", "/products/frantoio-arrizza-extra-virgin-olive-oil"),
+    closingPrimary: link(
+      "Shop Frantoio Arrizza",
+      "/products/frantoio-arrizza-extra-virgin-olive-oil",
+    ),
     closingSecondary: link("Contact us", "/contact"),
   },
 
@@ -273,7 +346,11 @@ export const DEFAULTS = {
         answer:
           "Yes. Shipping is free on orders over $75, and the cost for smaller orders is calculated at checkout.",
       },
-      { question: "Do you sell pasta?", answer: "Pasta is coming soon. It will be the next addition to the pantry." },
+      {
+        question: "Do you sell pasta?",
+        answer:
+          "Pasta is coming soon. It will be the next addition to the pantry.",
+      },
       {
         question: "Do you work with restaurants and retailers?",
         answer:
@@ -287,15 +364,22 @@ export const DEFAULTS = {
     intro:
       "Every product is sourced from small-batch producers and family farms in Italy. Simple ingredients. Exceptional flavour.",
     promises: [
-      { title: "Real Italian origin", body: "Grown and produced in Italy, not just packaged there." },
-      { title: "Nothing extra", body: "No fillers, no preservatives, no unnecessary additives." },
-      { title: "Shipped across Canada", body: "Free shipping on orders over $75." },
+      {
+        title: "Real Italian origin",
+        body: "Grown and produced in Italy, not just packaged there.",
+      },
+      {
+        title: "Nothing extra",
+        body: "No fillers, no preservatives, no unnecessary additives.",
+      },
+      { title: "GTA Shipping", body: "Free shipping on orders over $80." },
     ],
   },
 
   "stories.page": {
     heading: "Stories",
-    intro: "Notes on Italian food, the Abruzzo region, and how to read a label with confidence.",
+    intro:
+      "Notes on Italian food, the Abruzzo region, and how to read a label with confidence.",
     emptyMessage: "The first stories are on their way.",
     homeHeading: "From our stories",
   },
@@ -309,7 +393,12 @@ export type SectionContent<K extends SectionKey> = Defaults[K];
 /*                              Admin definitions                             */
 /* -------------------------------------------------------------------------- */
 
-const t = (name: string, label: string, help?: string): Field => ({ type: "text", name, label, help });
+const t = (name: string, label: string, help?: string): Field => ({
+  type: "text",
+  name,
+  label,
+  help,
+});
 const ta = (name: string, label: string, help?: string, rows = 4): Field => ({
   type: "textarea",
   name,
@@ -323,10 +412,14 @@ const heading = (name = "heading", label = "Heading"): Field => ({
   label,
   help: "Each line of text becomes one line of the heading.",
 });
-const PARAGRAPHS = "Leave a blank line between paragraphs. Use **double asterisks** for bold and *single* for italic.";
+const PARAGRAPHS =
+  "Leave a blank line between paragraphs. Use **double asterisks** for bold and *single* for italic.";
 
 const textItem: Field[] = [t("text", "Text")];
-const titleBody: Field[] = [t("title", "Title"), ta("body", "Text", undefined, 3)];
+const titleBody: Field[] = [
+  t("title", "Title"),
+  ta("body", "Text", undefined, 3),
+];
 const labelValue: Field[] = [t("label", "Label"), t("value", "Value")];
 
 export const SECTIONS: SectionDef[] = [
@@ -334,11 +427,17 @@ export const SECTIONS: SectionDef[] = [
     key: "site",
     title: "Site settings",
     group: "Site-wide",
-    description: "Announcement bar, contact details, footer text and search-engine description.",
+    description:
+      "Announcement bar, contact details, footer text and search-engine description.",
     preview: "/",
     fields: [
       t("announcement", "Announcement bar"),
-      { type: "number", name: "freeShippingThreshold", label: "Free shipping threshold ($)", help: "Used in the cart's progress bar." },
+      {
+        type: "number",
+        name: "freeShippingThreshold",
+        label: "Free shipping threshold ($)",
+        help: "Used in the cart's progress bar.",
+      },
       ta("footerBlurb", "Footer description", undefined, 3),
       t("established", "Year established"),
       t("contactEmail", "Email"),
@@ -346,14 +445,20 @@ export const SECTIONS: SectionDef[] = [
       t("contactLocation", "Location"),
       t("contactHours", "Opening hours"),
       t("seoTitle", "Search result title"),
-      ta("seoDescription", "Search result description", "Around 150 characters works best.", 3),
+      ta(
+        "seoDescription",
+        "Search result description",
+        "Around 150 characters works best.",
+        3,
+      ),
     ],
   },
   {
     key: "home.hero",
     title: "Hero",
     group: "Homepage",
-    description: "The first screen: headline, introduction, buttons and the four facts.",
+    description:
+      "The first screen: headline, introduction, buttons and the four facts.",
     preview: "/",
     fields: [
       t("eyebrow", "Small line above the headline"),
@@ -361,8 +466,20 @@ export const SECTIONS: SectionDef[] = [
       ta("body", "Introduction", undefined, 3),
       { type: "link", name: "primaryCta", label: "Main button" },
       { type: "link", name: "secondaryCta", label: "Second button" },
-      { type: "image", name: "image", label: "Background image", help: "Wide photo; keep the left side dark and quiet so the headline stays readable." },
-      { type: "list", name: "facts", label: "Facts", itemLabel: "fact", titleField: "label", fields: labelValue },
+      {
+        type: "image",
+        name: "image",
+        label: "Background image",
+        help: "Wide photo; keep the left side dark and quiet so the headline stays readable.",
+      },
+      {
+        type: "list",
+        name: "facts",
+        label: "Facts",
+        itemLabel: "fact",
+        titleField: "label",
+        fields: labelValue,
+      },
     ],
   },
   {
@@ -371,13 +488,23 @@ export const SECTIONS: SectionDef[] = [
     group: "Homepage",
     description: "The phrases that scroll across the band under the hero.",
     preview: "/",
-    fields: [{ type: "list", name: "items", label: "Phrases", itemLabel: "phrase", titleField: "text", fields: textItem }],
+    fields: [
+      {
+        type: "list",
+        name: "items",
+        label: "Phrases",
+        itemLabel: "phrase",
+        titleField: "text",
+        fields: textItem,
+      },
+    ],
   },
   {
     key: "home.story",
     title: "Our story",
     group: "Homepage",
-    description: "Story text and photo, the promise quote, and the four values. Also used on the About page.",
+    description:
+      "Story text and photo, the promise quote, and the four values. Also used on the About page.",
     preview: "/#our-story",
     fields: [
       heading(),
@@ -385,43 +512,83 @@ export const SECTIONS: SectionDef[] = [
       { type: "image", name: "image", label: "Photo" },
       ta("quote", "Promise quote", undefined, 3),
       t("quoteAttribution", "Quote attribution"),
-      { type: "list", name: "values", label: "Values", itemLabel: "value", titleField: "title", fields: titleBody },
+      {
+        type: "list",
+        name: "values",
+        label: "Values",
+        itemLabel: "value",
+        titleField: "title",
+        fields: titleBody,
+      },
     ],
   },
   {
     key: "flagship",
     title: "Olive oil feature",
     group: "Homepage",
-    description: "The flagship olive oil section. The price and sizes come from Shopify.",
+    description:
+      "The flagship olive oil section. The price and sizes come from Shopify.",
     preview: "/#olive-oil",
     fields: [
       t("name", "Oil name"),
-      t("productHandle", "Shopify product handle", "The product's handle in Shopify, used for the price and add-to-cart."),
+      t(
+        "productHandle",
+        "Shopify product handle",
+        "The product's handle in Shopify, used for the price and add-to-cart.",
+      ),
       t("label", "Small label"),
       heading(),
       t("origin", "Origin line"),
       ta("description", "Description", undefined, 3),
-      { type: "image", name: "image", label: "Bottle image", help: "A tall photo of the bottle works best." },
-      { type: "list", name: "claims", label: "Key points", itemLabel: "point", titleField: "text", fields: textItem },
+      {
+        type: "image",
+        name: "image",
+        label: "Bottle image",
+        help: "A tall photo of the bottle works best.",
+      },
+      {
+        type: "list",
+        name: "claims",
+        label: "Key points",
+        itemLabel: "point",
+        titleField: "text",
+        fields: textItem,
+      },
       t("fallbackNote", "Note shown if the product can't be loaded"),
-      { type: "link", name: "fallbackCta", label: "Button shown if the product can't be loaded" },
+      {
+        type: "link",
+        name: "fallbackCta",
+        label: "Button shown if the product can't be loaded",
+      },
       heading("compareHeading", "Comparison heading"),
       ta("compareBody", "Comparison text", PARAGRAPHS, 8),
       t("highlightsTitle", "Highlights title"),
-      { type: "list", name: "highlights", label: "Highlights", itemLabel: "highlight", titleField: "label", fields: labelValue },
+      {
+        type: "list",
+        name: "highlights",
+        label: "Highlights",
+        itemLabel: "highlight",
+        titleField: "label",
+        fields: labelValue,
+      },
     ],
   },
   {
     key: "home.collection",
     title: "Product collection",
     group: "Homepage",
-    description: "Heading above the product grid. The products themselves come from Shopify.",
+    description:
+      "Heading above the product grid. The products themselves come from Shopify.",
     preview: "/#collection",
     fields: [
       heading(),
       ta("description", "Description", undefined, 2),
       { type: "link", name: "action", label: "Link beside the heading" },
-      { type: "boolean", name: "showComingSoon", label: "Show the “coming soon” tile" },
+      {
+        type: "boolean",
+        name: "showComingSoon",
+        label: "Show the “coming soon” tile",
+      },
       t("comingSoonTitle", "Coming soon title"),
       t("comingSoonBody", "Coming soon text"),
     ],
@@ -430,7 +597,8 @@ export const SECTIONS: SectionDef[] = [
     key: "home.region",
     title: "Abruzzo region",
     group: "Homepage",
-    description: "Photo band, region text, figures and the three features. Also used on the About page.",
+    description:
+      "Photo band, region text, figures and the three features. Also used on the About page.",
     preview: "/#abruzzo",
     fields: [
       t("eyebrow", "Small label"),
@@ -447,7 +615,14 @@ export const SECTIONS: SectionDef[] = [
         titleField: "label",
         fields: [t("value", "Figure"), t("label", "Label")],
       },
-      { type: "list", name: "features", label: "Features", itemLabel: "feature", titleField: "title", fields: titleBody },
+      {
+        type: "list",
+        name: "features",
+        label: "Features",
+        itemLabel: "feature",
+        titleField: "title",
+        fields: titleBody,
+      },
     ],
   },
   {
@@ -456,7 +631,11 @@ export const SECTIONS: SectionDef[] = [
     group: "Homepage",
     description: "The mission statement band.",
     preview: "/",
-    fields: [t("label", "Small label"), ta("statement", "Statement", undefined, 3), ta("body", "Text", undefined, 4)],
+    fields: [
+      t("label", "Small label"),
+      ta("statement", "Statement", undefined, 3),
+      ta("body", "Text", undefined, 4),
+    ],
   },
   {
     key: "home.gallery",
@@ -485,7 +664,14 @@ export const SECTIONS: SectionDef[] = [
     preview: "/#standards",
     fields: [
       heading(),
-      { type: "list", name: "reasons", label: "Reasons", itemLabel: "reason", titleField: "title", fields: titleBody },
+      {
+        type: "list",
+        name: "reasons",
+        label: "Reasons",
+        itemLabel: "reason",
+        titleField: "title",
+        fields: titleBody,
+      },
     ],
   },
   {
@@ -506,7 +692,11 @@ export const SECTIONS: SectionDef[] = [
         label: "Rows",
         itemLabel: "row",
         titleField: "label",
-        fields: [t("label", "What to look for"), t("ours", "Italian Pantry"), t("theirs", "Typical industrial")],
+        fields: [
+          t("label", "What to look for"),
+          t("ours", "Italian Pantry"),
+          t("theirs", "Typical industrial"),
+        ],
       },
     ],
   },
@@ -514,7 +704,8 @@ export const SECTIONS: SectionDef[] = [
     key: "about",
     title: "About page",
     group: "Pages",
-    description: "The About page's opening and closing. Its middle sections reuse the homepage story, region and reasons.",
+    description:
+      "The About page's opening and closing. Its middle sections reuse the homepage story, region and reasons.",
     preview: "/about",
     fields: [
       t("heroHeading", "Heading"),
@@ -522,14 +713,19 @@ export const SECTIONS: SectionDef[] = [
       { type: "image", name: "heroImage", label: "Opening image" },
       heading("closingHeading", "Closing heading"),
       { type: "link", name: "closingPrimary", label: "Closing main button" },
-      { type: "link", name: "closingSecondary", label: "Closing second button" },
+      {
+        type: "link",
+        name: "closingSecondary",
+        label: "Closing second button",
+      },
     ],
   },
   {
     key: "contact",
     title: "Contact page and FAQ",
     group: "Pages",
-    description: "Contact page text and the questions and answers. Contact details are in Site settings.",
+    description:
+      "Contact page text and the questions and answers. Contact details are in Site settings.",
     preview: "/contact",
     fields: [
       t("heading", "Heading"),
@@ -542,7 +738,10 @@ export const SECTIONS: SectionDef[] = [
         label: "Questions",
         itemLabel: "question",
         titleField: "question",
-        fields: [t("question", "Question"), ta("answer", "Answer", undefined, 4)],
+        fields: [
+          t("question", "Question"),
+          ta("answer", "Answer", undefined, 4),
+        ],
       },
     ],
   },
@@ -550,19 +749,28 @@ export const SECTIONS: SectionDef[] = [
     key: "shop.page",
     title: "Shop and product pages",
     group: "Pages",
-    description: "Shop page heading, and the three promises shown on every product page.",
+    description:
+      "Shop page heading, and the three promises shown on every product page.",
     preview: "/products",
     fields: [
       t("heading", "Shop heading"),
       ta("intro", "Shop introduction", undefined, 2),
-      { type: "list", name: "promises", label: "Product page promises", itemLabel: "promise", titleField: "title", fields: titleBody },
+      {
+        type: "list",
+        name: "promises",
+        label: "Product page promises",
+        itemLabel: "promise",
+        titleField: "title",
+        fields: titleBody,
+      },
     ],
   },
   {
     key: "stories.page",
     title: "Stories page",
     group: "Pages",
-    description: "Text around the list of stories. Write and edit stories under Stories.",
+    description:
+      "Text around the list of stories. Write and edit stories under Stories.",
     preview: "/stories",
     fields: [
       t("heading", "Heading"),
