@@ -372,7 +372,7 @@ export const DEFAULTS = {
         title: "Nothing extra",
         body: "No fillers, no preservatives, no unnecessary additives.",
       },
-      { title: "GTA Shipping", body: "Free shipping on orders over $80." },
+      { title: "Greater Toronto Area", body: "Free shipping on orders over $80." },
     ],
   },
 

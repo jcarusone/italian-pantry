@@ -50,6 +50,7 @@ function build(input: DemoInput, index: number): Product {
     vendor: "Italian Pantry",
     tags: input.tags,
     availableForSale: true,
+    restockDate: null,
     featuredImage: image,
     images: [image, ...extra],
     options: [{ id: `demo-option-${index}`, name: "Size", values: input.variants.map((v) => v.title) }],

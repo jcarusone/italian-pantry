@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { formatPrice } from "@/lib/format";
+import { formatRestockShort, upcomingRestockDate } from "@/lib/restock";
 import type { Product } from "@/lib/shopify/types";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ export function ProductCard({
     product.priceRange.minVariantPrice.amount !== product.priceRange.maxVariantPrice.amount;
 
   const isSoldOut = !product.availableForSale;
+  const restockDate = upcomingRestockDate(product);
   const detail = detailLine(product);
 
   return (
@@ -53,11 +55,23 @@ export function ProductCard({
         {onSale || isSoldOut ? (
           <span
             className={cn(
-              "absolute top-3 left-3 rounded-full px-3 py-1 text-[0.75rem] font-semibold",
+              "absolute top-3 left-3 max-w-[calc(100%-1.5rem)] rounded-full px-3 py-1 text-[0.75rem] leading-snug font-semibold",
+              isSoldOut && "rounded-[0.875rem] px-2.5 text-[0.6875rem] sm:px-3 sm:text-[0.75rem]",
               isSoldOut ? "bg-frantoio/85 text-limestone" : "bg-pomodoro text-limestone",
             )}
           >
-            {isSoldOut ? "Sold out" : "On sale"}
+            {isSoldOut ? (
+              <>
+                Sold out –{" "}
+                <span className="whitespace-nowrap">
+                  {restockDate
+                    ? `Back in stock ${formatRestockShort(restockDate)}`
+                    : "Check back next week"}
+                </span>
+              </>
+            ) : (
+              "On sale"
+            )}
           </span>
         ) : null}
 

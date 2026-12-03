@@ -42,6 +42,8 @@ export type Product = {
   vendor: string
   tags: string[]
   availableForSale: boolean
+  /** "YYYY-MM-DD" from the custom.restock_date metafield, or null when unset. */
+  restockDate: string | null
   featuredImage: ShopifyImage | null
   images: ShopifyImage[]
   options: ProductOption[]

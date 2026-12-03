@@ -15,7 +15,8 @@ export const BLOG_HANDLE = "journal"
 /*                                  Mappers                                   */
 /* -------------------------------------------------------------------------- */
 
-type RawProduct = Omit<Product, "images" | "variants"> & {
+type RawProduct = Omit<Product, "images" | "variants" | "restockDate"> & {
+  restockDate: { value: string } | null
   images: { nodes: Product["images"] }
   variants: { nodes: Product["variants"] }
 }
@@ -24,6 +25,7 @@ function mapProduct(raw: RawProduct | null): Product | null {
   if (!raw) return null
   return {
     ...raw,
+    restockDate: raw.restockDate?.value ?? null,
     images: raw.images?.nodes ?? [],
     variants: raw.variants?.nodes ?? [],
   }

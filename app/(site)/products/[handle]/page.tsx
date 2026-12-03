@@ -7,10 +7,12 @@ import { AddToCartForm } from "@/components/product/add-to-cart-form";
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPrice } from "@/components/product/product-price";
+import { RestockNotice } from "@/components/product/restock-notice";
 import { parseSortValue, ProductsListing } from "@/components/product/products-listing";
 import { MaskLines } from "@/components/motion/reveal";
 import { getCollections, getProduct, getProductRecommendations } from "@/lib/shopify";
 import { getContent } from "@/lib/cms/content";
+import { upcomingRestockDate } from "@/lib/restock";
 
 export async function generateMetadata(props: {
   params: Promise<{ handle: string }>;
@@ -63,6 +65,8 @@ export default async function ProductOrCollectionPage(props: {
   ]);
   const hasRange =
     product.priceRange.minVariantPrice.amount !== product.priceRange.maxVariantPrice.amount;
+  const isSoldOut = !product.availableForSale;
+  const restockDate = upcomingRestockDate(product);
 
   return (
     <div className="pb-24 md:pb-36">
@@ -108,9 +112,12 @@ export default async function ProductOrCollectionPage(props: {
             price={product.priceRange.minVariantPrice}
             compareAtPrice={product.compareAtPriceRange?.minVariantPrice}
             hasRange={hasRange}
+            showSaleBadge={!isSoldOut}
           />
 
-          <div className="mt-8">
+          {isSoldOut ? <RestockNotice date={restockDate} className="mt-6" /> : null}
+
+          <div className={isSoldOut ? "mt-4" : "mt-8"}>
             <AddToCartForm product={product} />
           </div>
 

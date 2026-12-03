@@ -18,6 +18,9 @@ export const PRODUCT_FRAGMENT = /* GraphQL */ `
     vendor
     tags
     availableForSale
+    restockDate: metafield(namespace: "custom", key: "restock_date") {
+      value
+    }
     featuredImage {
       ...ImageFields
     }
