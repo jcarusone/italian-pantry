@@ -12,6 +12,7 @@ import {
   LayoutList,
   Menu,
   Newspaper,
+  Pin,
   X,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ const NAV = [
   { href: "/admin/homepage", label: "Homepage layout", icon: Home },
   { href: "/admin/content", label: "Page content", icon: FileText },
   { href: "/admin/navigation", label: "Menus", icon: LayoutList },
+  { href: "/admin/product-order", label: "Product order", icon: Pin },
   { href: "/admin/stories", label: "Stories", icon: Newspaper },
   { href: "/admin/media", label: "Images", icon: Images },
 ];

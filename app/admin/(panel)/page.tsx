@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { count, desc, eq } from "drizzle-orm";
-import { FileText, Home, Images, LayoutList, Newspaper } from "lucide-react";
+import { FileText, Home, Images, LayoutList, Newspaper, Pin } from "lucide-react";
 
 import { Badge, Card } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth/session";
@@ -26,6 +26,7 @@ export default async function Dashboard() {
     { href: "/admin/homepage", icon: Home, title: "Homepage layout", body: "Reorder, show or hide homepage sections." },
     { href: "/admin/content", icon: FileText, title: "Page content", body: "Edit text and images across the site." },
     { href: "/admin/navigation", icon: LayoutList, title: "Menus", body: "Header and footer links and their order." },
+    { href: "/admin/product-order", icon: Pin, title: "Product order", body: "Pin products to the top of the shop." },
     { href: "/admin/stories", icon: Newspaper, title: "Stories", body: `${published.n} published, ${drafts.n} in draft.` },
     { href: "/admin/media", icon: Images, title: "Images", body: `${images.n} in the library.` },
   ];

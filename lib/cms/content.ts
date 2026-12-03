@@ -36,6 +36,17 @@ export async function getContent<K extends SectionKey>(key: K): Promise<SectionC
   return withDefaults(DEFAULTS[key] as Record<string, unknown>, saved[key]) as SectionContent<K>;
 }
 
+/* ----------------------------- Pinned products ---------------------------- */
+
+/** content_blocks key holding the Shopify product IDs pinned to the top of "Everything". */
+export const PINNED_PRODUCTS_KEY = "shop.pinnedProducts";
+
+/** Shopify product IDs pinned to the top of the "Everything" lists, in the order set in the admin. */
+export async function getPinnedProductIds(): Promise<string[]> {
+  const saved = (await savedContent())[PINNED_PRODUCTS_KEY] as { ids?: unknown } | undefined;
+  return Array.isArray(saved?.ids) ? saved.ids.filter((id): id is string => typeof id === "string") : [];
+}
+
 /* ------------------------------- Navigation ------------------------------- */
 
 const loadNavigation = unstable_cache(

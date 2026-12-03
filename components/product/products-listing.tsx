@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ProductCard } from "@/components/product/product-card";
 import { getContent } from "@/lib/cms/content";
 import { getCollections, getProducts } from "@/lib/shopify";
+import { getEverythingProducts } from "@/lib/shopify/everything";
 import type { Collection } from "@/lib/shopify/types";
 import { cn } from "@/lib/utils";
 
@@ -50,12 +51,16 @@ export async function ProductsListing({
     getContent("shop.page"),
   ]);
 
-  const products = await getProducts({
-    collectionHandle: activeCollection === "all" ? undefined : activeCollection,
-    sortKey,
-    reverse,
-    first: 60,
-  });
+  // "Everything" + "Featured" puts the products pinned in the admin first.
+  const products =
+    activeCollection === "all" && activeSort === "featured"
+      ? await getEverythingProducts(60)
+      : await getProducts({
+          collectionHandle: activeCollection === "all" ? undefined : activeCollection,
+          sortKey,
+          reverse,
+          first: 60,
+        });
 
   const tabs = [{ handle: "all", title: "Everything", description: "" }, ...collections];
   const activeTab = tabs.find((tab) => tab.handle === activeCollection);

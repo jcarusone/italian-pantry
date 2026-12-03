@@ -10,7 +10,8 @@ import { Ribbon } from "@/components/home/ribbon";
 import { Story } from "@/components/home/story";
 import { Why } from "@/components/home/why";
 import { getContent, getPublishedStories } from "@/lib/cms/content";
-import { getProduct, getProducts } from "@/lib/shopify";
+import { getProduct } from "@/lib/shopify";
+import { getEverythingProducts } from "@/lib/shopify/everything";
 import type { Product } from "@/lib/shopify/types";
 
 export const revalidate = 300;
@@ -43,7 +44,7 @@ export default async function HomePage() {
     getContent("home.why"),
     getContent("home.labelGuide"),
     getContent("stories.page"),
-    shows("collection") ? safely<Product[]>(getProducts({ first: 12, sortKey: "BEST_SELLING" }), []) : [],
+    shows("collection") ? safely<Product[]>(getEverythingProducts(12), []) : [],
     shows("flagship") && flagshipContent.productHandle
       ? safely<Product | null>(getProduct(flagshipContent.productHandle), null)
       : null,

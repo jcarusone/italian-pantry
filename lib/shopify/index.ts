@@ -92,6 +92,32 @@ export async function getProducts(options?: {
   return data.products.nodes.map((node) => mapProduct(node)!).filter(Boolean)
 }
 
+/** Products by Shopify ID, in the order given. IDs that no longer exist are skipped. */
+export async function getProductsByIds(ids: string[]): Promise<Product[]> {
+  if (ids.length === 0) return []
+  if (isDemoMode()) {
+    return ids.map((id) => DEMO_PRODUCTS.find((p) => p.id === id)).filter((p): p is Product => !!p)
+  }
+
+  const data = await shopifyFetch<{ nodes: (RawProduct | null)[] }>({
+    query: /* GraphQL */ `
+      query ProductsByIds($ids: [ID!]!) {
+        nodes(ids: $ids) {
+          ... on Product {
+            ...ProductFields
+          }
+        }
+      }
+      ${PRODUCT_FRAGMENT}
+    `,
+    variables: { ids },
+    tags: ["products"],
+  })
+
+  // Deleted or unpublished products come back as null (or empty objects).
+  return data.nodes.filter((node) => node?.id).map((node) => mapProduct(node)!)
+}
+
 export async function getProduct(handle: string): Promise<Product | null> {
   if (isDemoMode()) return DEMO_PRODUCTS.find((p) => p.handle === handle) ?? null
 

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { requireAdmin } from "@/lib/auth/session";
+import { PINNED_PRODUCTS_KEY } from "@/lib/cms/content";
 import { sectionSchema } from "@/lib/cms/fields";
 import { DEFAULTS, HOME_SECTION_LABELS, getSectionDef } from "@/lib/cms/sections";
 import { getDb, schema } from "@/lib/db";
@@ -80,6 +81,30 @@ export async function saveHomeLayout(sections: unknown): Promise<Result> {
     return { ok: true };
   } catch (error) {
     return failure(error, "Could not save the homepage layout.");
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Pinned products                              */
+/* -------------------------------------------------------------------------- */
+
+const pinnedProductsSchema = z.array(z.string().trim().min(1).max(200)).max(60);
+
+export async function savePinnedProducts(ids: unknown): Promise<Result> {
+  const user = await requireAdmin();
+  try {
+    const data = { ids: Array.from(new Set(pinnedProductsSchema.parse(ids))) };
+    await getDb()
+      .insert(schema.contentBlocks)
+      .values({ key: PINNED_PRODUCTS_KEY, data, updatedBy: user.email })
+      .onConflictDoUpdate({
+        target: schema.contentBlocks.key,
+        set: { data, updatedBy: user.email, updatedAt: new Date() },
+      });
+    refreshSite();
+    return { ok: true };
+  } catch (error) {
+    return failure(error, "Could not save the product order.");
   }
 }
 
